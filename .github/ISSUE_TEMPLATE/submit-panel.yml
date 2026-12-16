@@ -1,0 +1,169 @@
+name: 🔧 Submit a Panel Design
+description: Add your maker panel to the Makerpanel gallery!
+title: "[Panel] "
+labels: ["pending"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Welcome to Makerpanel! 🔧
+        Submit your MakerPanel for the gallery at https://makerpanel.tech/gallery.html.
+        Provide both HP and U dimensions, either in the size fields or in Customizer settings.
+        A maintainer will review your submission and integrate accepted designs into the main website.
+        This repository is only for gallery submissions; specification and website changes belong at
+        https://github.com/Ranch-Hand-Robotics/makerpanel.
+
+        **Commercial panels are welcome.** If you sell your panel, include a purchase link below — the gallery happily lists both free/open designs and commercial products.
+
+  - type: input
+    id: name
+    attributes:
+      label: Panel Name
+      description: Include the device manufacturer, model, and variant when relevant.
+      placeholder: "e.g., Dual Potentiometer Control"
+    validations:
+      required: true
+
+  - type: input
+    id: tagline
+    attributes:
+      label: One-line description
+      description: Keep it brief — this shows on the gallery card.
+      placeholder: "e.g., Two 10kΩ linear potentiometers for analog control"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Panel Category
+      description: Which category best fits your panel? Open an issue to suggest a new category.
+      options:
+        - Control
+        - Visual Feedback
+        - Connectivity
+        - Digital I/O
+        - Sensor
+        - Actuator
+        - Audio
+        - Power
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: horizontal_pitch
+    attributes:
+      label: Horizontal Pitch (HP)
+      description: Default panel width in HP units. Optional when included in Customizer settings below.
+      placeholder: "e.g., 8"
+    validations:
+      required: false
+
+  - type: input
+    id: vertical_units
+    attributes:
+      label: Vertical Units (U)
+      description: Default panel height in U units. Optional when included in Customizer settings below.
+      placeholder: "e.g., 3"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Tell us about your panel
+      description: A few sentences about what it does, why you built it, and what makes it useful.
+      placeholder: "What does it do? Why did you build it? What problems does it solve?"
+    validations:
+      required: true
+
+  - type: input
+    id: github_url
+    attributes:
+      label: GitHub Repository or Design Files URL
+      description: Link to your design files, CAD files, schematics, etc.
+      placeholder: "https://github.com/you/your-panel"
+    validations:
+      required: false
+
+  - type: input
+    id: purchase_url
+    attributes:
+      label: Purchase Link for your panel (optional)
+      description: |
+        Link to where people can purchase this panel or kit. Commercial listings are fully allowed —
+        Tindie, your own shop, Etsy, eBay, or anywhere else you sell your panels.
+      placeholder: "https://tindie.com/products/you/your-panel"
+
+  - type: textarea
+    id: thumbnail
+    attributes:
+      label: Cover image
+      description: Optional PNG, JPEG, WebP or GIF showing the finished panel (400×400px minimum). If omitted, CI renders a cover from your attached OpenSCAD model. SVG traces and their PNG previews are supplemental, not automatic covers. Listings without OpenSCAD files must supply a cover.
+      placeholder: "Drag and drop your image here..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: images
+    attributes:
+      label: Additional Photos (optional)
+      description: Upload additional photos showing different angles, assembly, or usage. Drag and drop or paste images here.
+      placeholder: "Drag and drop your images here..."
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Customizer settings
+      description: Optional for general submissions; prefilled when sharing from the Photo to panel customizer. Keep the settings to preserve editable parameters and HP/U dimensions.
+      render: json
+
+  - type: textarea
+    id: attachment
+    attributes:
+      label: Design attachments
+      description: Attach files you have permission to redistribute. For Photo to panel, attach makerpanel-photo-design.zip and optionally its extracted svg-preview.png as a reference trace, not the gallery cover. Without a Cover image, CI renders the OpenSCAD assembly in the ZIP. The ZIP includes the SVG, OpenSCAD source, library notices, and settings; the original photo is not included. GitHub new-issue links cannot upload attachments automatically.
+      placeholder: Drag the ZIP and any optional reference images here and wait for uploads to finish.
+
+  - type: input
+    id: scad_entry
+    attributes:
+      label: OpenSCAD entry file
+      description: If no cover is supplied, attach a self-contained OpenSCAD file or ZIP with its dependencies. For ZIPs containing multiple SCAD files, give the main file's path relative to the ZIP root. Photo to panel exports are recognized automatically. The main file must produce nonempty 3D geometry.
+      placeholder: "e.g., panel.scad or design/main.scad"
+
+  - type: input
+    id: license
+    attributes:
+      label: Design license
+      description: State the license for your original design files and identify any differently licensed third-party files. For a commercial listing without design files, enter "Listing only - design files not supplied". Do not attach files you cannot authorize MakerPanel to redistribute.
+      placeholder: "MIT, CC-BY-SA-4.0, CERN-OHL-S-2.0, or Listing only - design files not supplied"
+    validations:
+      required: true
+
+  - type: input
+    id: creator
+    attributes:
+      label: Creator / rights holder
+      description: Name or organization to credit for the design. Identify other creators and required attribution in your description.
+    validations:
+      required: true
+
+  - type: textarea
+    id: content_license
+    attributes:
+      label: Listing content license
+      description: State the license or explicit permission covering your description, photos, and preview images. If different items have different terms, identify each. You may grant MakerPanel permission to publish and archive these listing materials without licensing your design files for reuse.
+      placeholder: "CC-BY-4.0; photos by Your Name. Or: I grant MakerPanel permission to publish and archive the submitted description and images for this gallery listing."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: publication_permission
+    attributes:
+      label: Publication permission
+      description: Your copyright remains yours. Repository MIT licensing does not override the licenses you state. Redistribution and modification rights follow the applicable licenses; submission does not automatically grant MIT rights.
+      options:
+        - label: I own the submitted material or have permission to submit it, and authorize MakerPanel to publish and archive it under the stated licenses and permissions. Third-party files retain their original licenses and notices.
+          required: true
