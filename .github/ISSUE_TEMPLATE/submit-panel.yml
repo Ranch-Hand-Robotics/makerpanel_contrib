@@ -39,6 +39,9 @@ body:
       label: Panel Category
       description: Which category best fits your panel? Open an issue to suggest a new category.
       options:
+        - Keyboard
+        - Monitor
+        - Input
         - Control
         - Visual Feedback
         - Connectivity
@@ -154,8 +157,8 @@ body:
     id: content_license
     attributes:
       label: Listing content license
-      description: State the license or explicit permission covering your description, photos, and preview images. If different items have different terms, identify each. You may grant MakerPanel permission to publish and archive these listing materials without licensing your design files for reuse.
-      placeholder: "CC-BY-4.0; photos by Your Name. Or: I grant MakerPanel permission to publish and archive the submitted description and images for this gallery listing."
+      description: Edit the prefilled publication-and-archiving grant or replace it with a license covering your description, photos, and preview images. If different items have different terms, identify each. This does not license your design files for reuse.
+      value: I grant MakerPanel permission to publish and archive the submitted description and images for this gallery listing.
     validations:
       required: true
 

@@ -15,6 +15,14 @@ an intake repository for the gallery, not the MakerPanel specification or websit
   the original photo is never included. HP/U fields can be left blank when
   these dimensions are present in the settings.
 
+### Panel category
+
+Choose **Keyboard** for keyboard panels, **Monitor** for monitor panels and
+mounts, or **Input** for other input devices such as mice and trackballs.
+The existing categories remain available. The website preserves the selected
+category and automatically adds it to the gallery filter when a panel in that
+category is published.
+
 ### Gallery cover
 
 Upload a PNG, JPEG, WebP or GIF under **Cover image** to choose the main image.
@@ -54,10 +62,9 @@ The submission form requires:
   for reuse.
 - **Listing content license**: the license or explicit permission covering the
   description, photographs and previews, including other creators' attribution.
-  You may use the same license as the design, a different license (for example
-  CC-BY-4.0), or explicitly permit MakerPanel to publish and archive those
-  listing materials. Do not assume a design license also covers someone else's
-  photos.
+  The form prefills an editable grant to publish and archive these listing
+  materials. Keep or edit it, or replace it with a license such as CC-BY-4.0.
+  Do not assume a design license also covers someone else's photos.
 - **Publication permission**: confirm that you own the submitted material or
   have permission to submit it, and authorize publication and archiving under
   the stated licenses and permissions.
