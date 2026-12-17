@@ -6,7 +6,7 @@ an intake repository for the gallery, not the MakerPanel specification or websit
 
 ## Submit a panel
 
-- [Submit a Panel Design](https://github.com/ranchhandrobotics/makerpanel_contrib/issues/new?template=submit-panel.yml):
+- [Submit a Panel Design](https://github.com/ranch-hand-robotics/makerpanel_contrib/issues/new?template=submit-panel.yml):
   describe your panel, dimensions, design license, design files or purchase link,
   and include a cover image or a renderable OpenSCAD model, plus any fit or assembly photos.
 - For Photo to panel designs, **Share on MakerPanel.tech** opens the same form
