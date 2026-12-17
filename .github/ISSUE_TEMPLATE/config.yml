@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Specification and website bugs or feature requests
     url: https://github.com/Ranch-Hand-Robotics/makerpanel/issues/new/choose
-    about: This repository only accepts third-party panel submissions for the MakerPanel website gallery
+    about: This repository handles gallery submissions and takedown requests.

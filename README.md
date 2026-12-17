@@ -60,27 +60,39 @@ The submission form requires:
   If you are submitting a commercial listing without design files, enter
   **Listing only - design files not supplied**; this does not license the design
   for reuse.
-- **Listing content license**: the license or explicit permission covering the
-  description, photographs and previews, including other creators' attribution.
-  The form prefills an editable grant to publish and archive these listing
-  materials. Keep or edit it, or replace it with a license such as CC-BY-4.0.
-  Do not assume a design license also covers someone else's photos.
 - **Publication permission**: confirm that you own the submitted material or
-  have permission to submit it, and authorize publication and archiving under
-  the stated licenses and permissions.
+  have permission to submit it, and allow MakerPanel to publish and archive
+  the description, photos, and previews for the gallery listing. Note any
+  separate licenses or required attribution in the panel description.
+  This permission does not license the design files for reuse. MakerPanel may
+  edit the gallery listing for clarity, formatting, categorization, or consistency before import and
+  after acceptance, without materially misrepresenting the design, changing
+  attribution or license terms, or modifying the design files. You agree not
+  to seek legal remedies solely for edits within that permission, without
+  giving up any rights that cannot be waived by law. You may request removal
+  from the gallery at any time by filing a [takedown request](https://github.com/ranch-hand-robotics/makerpanel_contrib/issues/new?template=takedown-request.yml).
+  Maintainers will review the request. Removal from
+  the gallery does not erase Git history or copies others already have.
 
 Gallery cards and detail pages show the creator, separate design/content terms,
-and original submission link. The original issue and permissions are archived
-with uploads. Redistribution and modification rights follow each applicable
+and original submission link. Redistribution and modification rights follow each applicable
 license; permission to display a listing does not grant design-file reuse rights.
 Only attach files MakerPanel is permitted to redistribute. Repository PRs must
 respect the same per-file licenses and attribution; they do not relicense
 existing material.
 
-Older issues missing these fields need clarification and explicit confirmation
-from their submitters before a new import. Do not infer consent or replace a
+Older issues missing these fields or using earlier permission wording need
+explicit confirmation of the current terms from their submitters before a
+new import. Have the submitter update the issue before applying `approved`.
+Do not infer consent or replace a
 contribution's license with MIT. Existing published archives retain their
 original terms.
+
+## Prohibited material
+
+Do not submit illegal material or content that violates GitHub's Acceptable Use
+Policies. Maintainers will reject and report suspected illegal material to
+GitHub and, where appropriate or required by law, to the relevant authorities.
 
 ## Review and publication
 
@@ -102,78 +114,3 @@ blocking labels and apply `approved` **last**, after reviewing all edits,
 comments, and attachments. GitHub restricts label changes to users with triage
 access or higher; there are no per-label or owner-only label permissions. Keep
 those roles limited to the intended reviewer(s).
-
-Maintainers manually run **Import Approved Gallery Panels** in the main
-repository's Actions tab. It selects only **open, approved** issues with no
-blocking labels; there is no scheduled import. CI preserves the original issue,
-comments, approval event, settings, and GitHub uploads, backs them up here,
-scans the imported website files and backups for suspected secrets before either
-repository push, validates and commits the website gallery, and waits for successful deployment
-before closing the imported issues. Failures leave issues open for retry.
-Opening or approving an issue alone does not publish it or modify the spec.
-Scanner findings or incomplete scans block publication, but automated detection
-cannot identify every secret or private detail. Reviewers must inspect uploads;
-never submit credentials or private data.
-
-### When CI requests changes
-
-If a submission is missing required information, contains an unsafe/corrupt or
-oversized ZIP, or cannot supply a valid cover, CI marks that issue `incomplete`,
-removes `approved`, and comments with the reason and how to fix it. Cover feedback
-distinguishes invalid images, missing dependencies, compilation errors, empty
-models and rendering time limits. It does not publish raw source or renderer
-logs in the comment, and identical feedback is not repeatedly posted.
-
-This is not a rejection: the issue stays open. Update the issue or uploads and
-ask a maintainer to review it again. A maintainer must remove blocking labels
-and reapply `approved`; edits alone do not republish a submission.
-
-The import batch stops at the first validation failure, before pushing either
-repository. Maintainers can rerun it to process the other approved issues;
-unrelated submissions are not relabeled. CI/network/tooling, security-scan and
-deployment failures require maintainer investigation instead of automatically
-marking contributors' submissions incomplete.
-
-## Editable contribution backups
-
-Imported designs are backed up under `panels/contrib-{issue-number}/`, with a
-README linking the issue and website page. Each `submissions/{revision}/` keeps
-the original issue/comments JSON, attachment manifest, original uploads, and
-checksums. ZIPs are retained intact **and** safely expanded under
-`editable/{attachment-id}/`; other uploads are copied into editable directories.
-Submitted programs are not run on the host. Approved OpenSCAD is evaluated
-in a browser-isolated WASM filesystem to generate missing covers from original
-uploads, not from PR-edited backup files. Unsafe or oversized archives fail the
-job instead of silently dropping files.
-
-To improve a design, open a PR editing its `editable/` files here. Preserve
-licenses and attribution, and do not modify original archives or checksums.
-Import retries preserve those edits. A merged PR does not automatically publish
-to the website; request maintainer review and publication of the updated files.
-
-Each approval is imported once. After editing a previously approved issue,
-request another review; a reviewer must remove and reapply `approved` to publish
-the changes. Earlier imported revisions remain archived. If an issue is edited
-before its first import, it also needs reapproval.
-
-Changing labels blocks future imports but does not erase already-published
-archives. Contact the maintainer to retract published content. Never submit
-private information or material you do not have permission to publish.
-
-### One-time maintainer setup
-
-After publishing this repository's workflow files, run
-**Actions → Configure Submission Labels** to create or update the five labels. Enable
-Actions and allow the main website workflow to push its gallery commits.
-In the main website repository, configure the Actions secret `CONTRIB_TOKEN`
-with a fine-grained personal access token granting Contents and Issues read/write
-permissions on this repository for backup
-commits and post-deployment issue closure. Both repositories' branch protection
-must allow the relevant workflow identities to push. The token must remain valid
-for the entire job (up to two hours); stored one-hour GitHub App installation
-tokens are not supported without token-generation and refresh steps. See the
-[website import guide](https://github.com/Ranch-Hand-Robotics/makerpanel/blob/main/.github/README.md)
-for permissions, preservation details, and troubleshooting.
-
-Specification changes, website improvements, bugs, and general feature requests
-belong in the [main MakerPanel repository](https://github.com/Ranch-Hand-Robotics/makerpanel).

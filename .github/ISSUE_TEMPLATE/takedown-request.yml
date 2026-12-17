@@ -1,0 +1,25 @@
+name: Request a Gallery Takedown
+description: Ask MakerPanel to remove a gallery listing or submitted material.
+title: "[Takedown] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MakerPanel maintainers will review your request. Filing a request does not automatically remove content.
+        This issue is public. Do not post personal information or confidential documents.
+
+  - type: input
+    id: listing
+    attributes:
+      label: Gallery listing URL
+      description: Link to the MakerPanel gallery listing or the original submission issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: removal
+    attributes:
+      label: What should be removed?
+      description: Tell us whether you want the entire listing removed or identify the specific material you want removed.
+    validations:
+      required: true

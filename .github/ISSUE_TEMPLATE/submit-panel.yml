@@ -153,20 +153,28 @@ body:
     validations:
       required: true
 
-  - type: textarea
-    id: content_license
-    attributes:
-      label: Listing content license
-      description: Edit the prefilled publication-and-archiving grant or replace it with a license covering your description, photos, and preview images. If different items have different terms, identify each. This does not license your design files for reuse.
-      value: I grant MakerPanel permission to publish and archive the submitted description and images for this gallery listing.
-    validations:
-      required: true
-
   - type: checkboxes
     id: publication_permission
     attributes:
       label: Publication permission
-      description: Your copyright remains yours. Repository MIT licensing does not override the licenses you state. Redistribution and modification rights follow the applicable licenses; submission does not automatically grant MIT rights.
+      description: >-
+        Your copyright remains yours. Repository MIT licensing does not override the licenses you state.
+        Redistribution and modification rights follow the applicable licenses; submission does not
+        automatically grant MIT rights or license design files for reuse. Identify any separate
+        licenses and required attribution for listing materials in your panel description.
+        To request removal from the gallery at any time,
+        [file a takedown request](https://github.com/ranch-hand-robotics/makerpanel_contrib/issues/new?template=takedown-request.yml).
       options:
-        - label: I own the submitted material or have permission to submit it, and authorize MakerPanel to publish and archive it under the stated licenses and permissions. Third-party files retain their original licenses and notices.
+        - label: >-
+            I own the submitted material or have permission to submit it. I authorize MakerPanel to
+            publish and archive my description, photos, and previews for this gallery listing, and
+            to publish and archive the other files I submit under their stated licenses and permissions.
+            This permission does not license the design files for reuse. I agree that MakerPanel
+            may edit the gallery listing for clarity, formatting, categorization, or consistency
+            before import and after acceptance, without materially misrepresenting the design,
+            changing attribution or license terms, or modifying the design files. I agree not to
+            seek damages or other legal remedies solely because MakerPanel made edits within
+            this permission. This does not limit rights that cannot be waived by law. I may ask
+            MakerPanel to remove my listing and submitted materials from the gallery at any time.
+            Third-party files retain their original licenses and notices.
           required: true
