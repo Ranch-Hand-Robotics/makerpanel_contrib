@@ -23,6 +23,35 @@ The existing categories remain available. The website preserves the selected
 category and automatically adds it to the gallery filter when a panel in that
 category is published.
 
+### Other items needed
+
+Use the optional **Other items needed** field to list components and hardware.
+Affiliate links are accepted. Copy and edit these examples with your own names
+and links, keeping the dashes, spacing, and quotation marks as shown.
+Add or remove item blocks as needed. Only `name` and `url` are required;
+`quantity` (a whole number greater than zero) and `notes` are optional.
+Use links starting with `https://` or `http://`. Leave the field blank if no
+extra items are needed.
+
+```yaml
+- name: "USB controller board"
+  url: "https://example.com/controller"
+  quantity: 1
+  notes: "Check the board dimensions before ordering."
+- name: "M3 mounting screws"
+  url: "https://example.com/screws"
+  quantity: 4
+  notes: "Choose the screw length to suit your panel and rail."
+- name: "USB cable"
+  url: "https://example.com/cable"
+```
+
+For configuration-dependent items, add `when: {parameter_name: value}` using
+the exact Customizer parameter name and value. The web customizer shows matching
+items below the preview with a disclosure that the panel author or Ranch Hand
+Robotics, LLC may receive compensation through affiliate links. Cover-only
+listings keep the list on the original submission.
+
 ### Gallery cover
 
 Upload a PNG, JPEG, WebP or GIF under **Cover image** to choose the main image.

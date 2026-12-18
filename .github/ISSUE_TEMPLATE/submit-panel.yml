@@ -100,6 +100,35 @@ body:
       placeholder: "https://tindie.com/products/you/your-panel"
 
   - type: textarea
+    id: other_items_needed
+    attributes:
+      label: Other items needed
+      description: |
+        Optional components and hardware needed to build your panel. Affiliate links are accepted.
+        Copy and edit the examples below, replacing the names and links with your own.
+        Keep the dashes, spacing, and quotation marks as shown. Add or remove item blocks
+        as needed. Only name and url are required; quantity and notes can be left out.
+        Use a whole number greater than zero for quantity and links starting with https:// or http://.
+        These items appear below the web customizer preview with an affiliate disclosure.
+        Leave this field blank if no extra items are needed.
+
+        ```
+        - name: "USB controller board"
+          url: "https://example.com/controller"
+          quantity: 1
+          notes: "Check the board dimensions before ordering."
+        - name: "M3 mounting screws"
+          url: "https://example.com/screws"
+          quantity: 4
+          notes: "Choose the screw length to suit your panel and rail."
+        - name: "USB cable"
+          url: "https://example.com/cable"
+        ```
+      render: yaml
+    validations:
+      required: false
+
+  - type: textarea
     id: thumbnail
     attributes:
       label: Cover image
