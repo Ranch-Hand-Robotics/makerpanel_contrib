@@ -133,7 +133,7 @@ body:
     id: scad_entry
     attributes:
       label: OpenSCAD entry file
-      description: If no cover is supplied, attach a self-contained OpenSCAD file or ZIP with its dependencies. For ZIPs containing multiple SCAD files, give the main file's path relative to the ZIP root. Photo to panel exports are recognized automatically. The main file must produce nonempty 3D geometry.
+      description: If no cover is supplied, attach an OpenSCAD file or ZIP. For ZIPs containing multiple SCAD files, give the main file's path relative to the ZIP root. Photo to panel exports are recognized automatically. The web customizer uses MakerPanel's shared libraries, not submitted library copies. Place any SVG outline next to the main file. The main file must produce nonempty 3D geometry.
       placeholder: "e.g., panel.scad or design/main.scad"
 
   - type: input

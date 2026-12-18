@@ -26,8 +26,10 @@ category is published.
 ### Gallery cover
 
 Upload a PNG, JPEG, WebP or GIF under **Cover image** to choose the main image.
-Otherwise CI generates an 800×520 cover from the attached OpenSCAD file or ZIP.
-The model must produce nonempty 3D geometry; bundle its dependencies in the ZIP.
+Otherwise the importer generates a cover from the attached OpenSCAD file or ZIP.
+The model must produce nonempty 3D geometry with the shared MakerPanel libraries.
+Keep the original ZIP attached to the issue; the gallery retains only the cover,
+top-level SCAD file, and optional SVG outline.
 For multiple SCAD files, fill in **OpenSCAD entry file** with the main file's
 path relative to the ZIP root. Photo to panel exports are recognized automatically;
 the cover shows the assembly without the traced debug object.
@@ -35,7 +37,7 @@ the cover shows the assembly without the traced debug object.
 Raw SVGs, `svg-preview.png` reference traces under **Design attachments**, and
 other photos/comments are kept but are not automatically used as the cover.
 No usable model and no uploaded cover means publication fails, not a placeholder.
-Commercial listings without CAD files must upload a cover. CI does not download
+Commercial listings without CAD files must upload a cover. The importer does not download
 models from external design links.
 
 Review the [MakerPanel specification](https://makerpanel.tech/specification.html)
